@@ -9,19 +9,39 @@ import TransactionModal from "../components/TransactionModal";
 import { showSuccess, showError } from "../utils/sweetalert";
 import { ICONS, renderIcon } from "../utils/iconMap";
 
+interface CategoryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSave: (data: any) => void;
+}
+
+interface Category {
+  title: string;
+  icon: string;
+  type: string;
+}
+
+interface Transaction {
+  id?: number;
+  title: string;
+  category: string;
+  amount: number;
+  date: string;
+}
+
 // --- COMPONENTE MODAL PARA CATEGORÍAS ---
-function CategoryModal({ isOpen, onClose, onSave }) {
-  const [name, setName] = useState("");
-  const [type, setType] = useState("gasto");
-  const [icon, setIcon] = useState("wallet");
-  const [customIcon, setCustomIcon] = useState("");
+function CategoryModal({ isOpen, onClose, onSave }: CategoryModalProps) {
+  const [name, setName] = useState<string>("");
+  const [type, setType] = useState<string>("gasto");
+  const [icon, setIcon] = useState<string>("wallet");
+  const [customIcon, setCustomIcon] = useState<string>("");
 
   const iconOptions = Object.entries(ICONS).map(([id, data]) => ({
     id,
     label: data.label,
   }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name || !type) return;
@@ -207,22 +227,22 @@ function CategoryModal({ isOpen, onClose, onSave }) {
 
 // --- COMPONENTE PRINCIPAL ---
 export default function Transactions() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("Todas");
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState<string>("Todas");
   
   // Categorías de la BD
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   
   // Transacciones de la BD (inicia vacío en lugar de estático)
-  const [transactions, setTransactions] = useState([]);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
 
   // Fetch de categorías al montar
   useEffect(() => {
     fetch("http://127.0.0.1:8000/api/categories")
       .then((response) => response.json())
       .then((data) => {
-        const formattedCategories = data.map((cat) => ({
+        const formattedCategories: Category[] = data.map((cat: any) => ({
           title: cat.name,
           icon: cat.icon_identifier,
           type: cat.type === "ingreso" ? "Ingreso" : "Gasto",
@@ -245,17 +265,17 @@ export default function Transactions() {
   }, []);
 
   // Manejador que recibe la transacción guardada desde el modal
-  const handleSaveTransaction = (backendData, formData) => {
+  const handleSaveTransaction = (backendData: any, formData: any) => {
     // Formatear la fecha manualmente solo para mostrarla instantáneamente sin recargar la página
     const [year, month, day] = formData.date.split("-");
-    const dateObj = new Date(year, month - 1, day);
+    const dateObj = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
     const formattedDate = dateObj.toLocaleDateString("es-MX", {
       day: "2-digit",
       month: "short",
       year: "numeric",
     });
 
-    const newTransactionToDisplay = {
+    const newTransactionToDisplay: Transaction = {
       id: backendData.id,
       title: formData.description || formData.category, 
       category: formData.category,
@@ -267,8 +287,8 @@ export default function Transactions() {
   };
 
   // Manejador para guardar categoría
-  const handleSaveCategory = (categoryData) => {
-    const newCategoryToDisplay = {
+  const handleSaveCategory = (categoryData: any) => {
+    const newCategoryToDisplay: Category = {
       title: categoryData.name,
       icon: categoryData.icon_identifier,
       type: categoryData.type === "ingreso" ? "Ingreso" : "Gasto",
@@ -277,10 +297,9 @@ export default function Transactions() {
     setCategories((prev) => [...prev, newCategoryToDisplay]);
   };
 
-  const filteredTransactions =
-    activeCategory === "Todas"
-      ? transactions
-      : transactions.filter((t) => t.category === activeCategory);
+  const filteredTransactions = activeCategory === "Todas"
+    ? transactions
+    : transactions.filter((t) => t.category === activeCategory);
 
   return (
     <div className="flex min-h-screen bg-[#0a0b0f]">

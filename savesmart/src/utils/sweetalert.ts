@@ -15,7 +15,7 @@ const Toast = Swal.mixin({
   }
 });
 
-export const showSuccess = (message, title = '¡Éxito!') => {
+export const showSuccess = (message: string, title: string = '¡Éxito!'): Promise<any> => {
   return Toast.fire({
     icon: 'success',
     title: title,
@@ -23,7 +23,7 @@ export const showSuccess = (message, title = '¡Éxito!') => {
   });
 };
 
-export const showError = (message, title = 'Error') => {
+export const showError = (message: string, title: string = 'Error'): Promise<any> => {
   return Toast.fire({
     icon: 'error',
     title: title,
@@ -31,7 +31,7 @@ export const showError = (message, title = 'Error') => {
   });
 };
 
-export const showWarning = (message, title = 'Advertencia') => {
+export const showWarning = (message: string, title: string = 'Advertencia'): Promise<any> => {
   return Toast.fire({
     icon: 'warning',
     title: title,
@@ -39,7 +39,7 @@ export const showWarning = (message, title = 'Advertencia') => {
   });
 };
 
-export const showInfo = (message, title = 'Información') => {
+export const showInfo = (message: string, title: string = 'Información'): Promise<any> => {
   return Toast.fire({
     icon: 'info',
     title: title,
@@ -47,7 +47,7 @@ export const showInfo = (message, title = 'Información') => {
   });
 };
 
-export const showConfirm = (message, title = '¿Estás seguro?') => {
+export const showConfirm = (message: string, title: string = '¿Estás seguro?'): Promise<any> => {
   return Swal.fire({
     title: title,
     text: message,

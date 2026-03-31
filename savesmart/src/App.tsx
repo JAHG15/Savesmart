@@ -1,7 +1,8 @@
+import React from 'react';
 import Transactions from "./pages/Transactions";
 
-function App() {
+const App: React.FC = () => {
   return <Transactions />;
-}
+};
 
 export default App;

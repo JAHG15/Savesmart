@@ -1,9 +1,15 @@
 import { useState } from 'react';
 
-export default function Sidebar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+interface MenuItem {
+  name: string;
+  active: boolean;
+  icon: string;
+}
 
-  const menuItems = [
+export default function Sidebar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
+  const menuItems: MenuItem[] = [
     { name: 'Dashboard', active: false, icon: '📊' },
     { name: 'Transacciones', active: true, icon: '💳' },
     { name: 'Análisis IA', active: false, icon: '🤖' },

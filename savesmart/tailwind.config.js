@@ -13,8 +13,8 @@ module.exports = {
       },
       boxShadow: {
         neon: "0 0 20px rgba(168,85,247,0.6)",
-      }
+      },
     },
   },
   plugins: [],
-}
+};

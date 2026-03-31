@@ -1,19 +1,31 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { showSuccess, showError } from "../utils/sweetalert";
 import { renderIcon } from "../utils/iconMap";
+import { showError, showSuccess } from "../utils/sweetalert";
 
-export default function TransactionModal({ isOpen, onClose, onSave }) {
-  const [type, setType] = useState("expense");
-  const [amount, setAmount] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState(null);
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]); // Formato YYYY-MM-DD
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+interface TransactionModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSave: (backendData: any, formData: any) => void;
+}
+
+interface Category {
+  id: number;
+  name: string;
+  icon: string;
+}
+
+export default function TransactionModal({ isOpen, onClose, onSave }: TransactionModalProps) {
+  const [type, setType] = useState<string>("expense");
+  const [amount, setAmount] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
+  const [category, setCategory] = useState<Category | null>(null);
+  const [date, setDate] = useState<string>(new Date().toISOString().split('T')[0]); // Formato YYYY-MM-DD
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
   // Estados para almacenar las categorías desde la BD
-  const [incomeCategories, setIncomeCategories] = useState([]);
-  const [expenseCategories, setExpenseCategories] = useState([]);
+  const [incomeCategories, setIncomeCategories] = useState<Category[]>([]);
+  const [expenseCategories, setExpenseCategories] = useState<Category[]>([]);
 
   // Fetch a la API cuando el modal se abre
   useEffect(() => {
@@ -22,18 +34,18 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
         .then((response) => response.json())
         .then((data) => {
           // Filtramos y formateamos las categorías de ingreso
-          const income = data
-            .filter((cat) => cat.type === "ingreso")
-            .map((cat) => ({
+          const income: Category[] = data
+            .filter((cat: any) => cat.type === "ingreso")
+            .map((cat: any) => ({
               id: cat.id,
               name: cat.name,
               icon: cat.icon_identifier,
             }));
 
           // Filtramos y formateamos las categorías de gasto
-          const expense = data
-            .filter((cat) => cat.type === "gasto")
-            .map((cat) => ({
+          const expense: Category[] = data
+            .filter((cat: any) => cat.type === "gasto")
+            .map((cat: any) => ({
               id: cat.id,
               name: cat.name,
               icon: cat.icon_identifier,
@@ -48,13 +60,13 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
 
   const currentCategories = type === "income" ? incomeCategories : expenseCategories;
 
-  const renderCategoryIcon = (iconIdentifier) => {
+  const renderCategoryIcon = (iconIdentifier: string) => {
     // Evita mostrar emojis en la UI; se usan SVG consistentes
     // Si iconIdentifier es null o no existe en el mapa, renderIcon devuelve el ícono por defecto.
     return renderIcon(iconIdentifier, "w-5 h-5");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!amount || !category || !date) return;
@@ -104,7 +116,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
       });
   };
 
-  const handleTypeChange = (newType) => {
+  const handleTypeChange = (newType: string) => {
     setType(newType);
     setCategory(null); // Reiniciar categoría al cambiar de tipo
     setIsDropdownOpen(false);
@@ -133,7 +145,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
             </h2>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              
+
               {/* Tipo (Ingreso / Gasto) */}
               <div>
                 <label className="text-sm font-medium text-white mb-2 block">Tipo</label>

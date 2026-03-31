@@ -1,28 +1,33 @@
 import React from "react";
 import {
-  HiOutlineCreditCard,
-  HiOutlineHome,
-  HiOutlineShoppingBag,
-  HiOutlineTruck,
-  HiOutlineChartBar,
-  HiOutlineHeart,
-  HiOutlineAcademicCap,
-  HiOutlineCake,
-  HiOutlineMusicNote,
-  HiOutlineCash,
-  HiOutlineSparkles,
-  HiOutlineReceiptTax,
-  HiOutlineBell,
-  HiOutlineGlobeAlt,
-  HiOutlineGift,
-  HiOutlineTicket,
+    HiOutlineAcademicCap,
+    HiOutlineBell,
+    HiOutlineCake,
+    HiOutlineCash,
+    HiOutlineChartBar,
+    HiOutlineCreditCard,
+    HiOutlineGift,
+    HiOutlineGlobeAlt,
+    HiOutlineHeart,
+    HiOutlineHome,
+    HiOutlineMusicNote,
+    HiOutlineReceiptTax,
+    HiOutlineShoppingBag,
+    HiOutlineSparkles,
+    HiOutlineTicket,
+    HiOutlineTruck,
 } from "react-icons/hi";
+
+interface IconData {
+  label: string;
+  icon: any;
+}
 
 // Mapeo de identificadores de iconos a componentes de react-icons.
 // Guarda el valor de "id" en la base de datos (campo icon_identifier).
 // Ejemplo de valores válidos: "wallet", "food", "car", "home", "chart", "shopping".
 
-export const ICONS = {
+export const ICONS: Record<string, IconData> = {
   wallet: {
     label: "Billetera",
     icon: HiOutlineCreditCard,
@@ -89,7 +94,7 @@ export const ICONS = {
   },
 };
 
-export function renderIcon(id, className = "w-8 h-8") {
+export function renderIcon(id: string, className: string = "w-8 h-8"): React.ReactElement {
   const IconComponent = ICONS[id]?.icon;
   if (!IconComponent) {
     return (

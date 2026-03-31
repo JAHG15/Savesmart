@@ -1,6 +1,12 @@
 import { renderIcon } from "../utils/iconMap";
 
-export default function CategoryCard({ icon, title, type }) {
+interface CategoryCardProps {
+  icon: string;
+  title: string;
+  type: string;
+}
+
+export default function CategoryCard({ icon, title, type }: CategoryCardProps) {
   // Icono renderizado desde identificador (icon_identifier)
   const IconElement = renderIcon(icon, "w-10 h-10");
   // Función para obtener colores basados en el tipo

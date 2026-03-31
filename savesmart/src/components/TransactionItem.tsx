@@ -1,4 +1,12 @@
-export default function TransactionItem({ title, category, amount, date }) {
+
+interface TransactionItemProps {
+  title: string;
+  category: string;
+  amount: number;
+  date: string;
+}
+
+export default function TransactionItem({ title, category, amount, date }: TransactionItemProps) {
   const isPositive = amount > 0;
 
   // Función para obtener icono basado en el tipo de transacción
